@@ -24,12 +24,12 @@ jobs:
       matrix:
         python-version: ["3.9", "3.10", "3.11"]
     steps:
-    - uses: actions/checkout@v4.1.6
-    - uses: conda-incubator/setup-miniconda@v3
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
       with:
         auto-update-conda: true
         python-version: ${{ matrix.python-version }}
-        auto-activate-base: true
+        auto-activate: true
 
     - name: Install pythonw
       run: conda install python.app
@@ -61,9 +61,9 @@ jobs:
         python-version: ["3.9", "3.10", "3.11"]
       fail-fast: false
     steps:
-      - uses: actions/checkout@v4.1.6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5.1.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -88,10 +88,10 @@ jobs:
         python-version: ["3.9", "3.10", "3.11"]
       fail-fast: false
     steps:
-      - uses: actions/checkout@v4.1.6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5.1.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
 
